@@ -7,7 +7,7 @@
 
 ## Pipeline 2
 
-<img width="1039" height="720" alt="Pipeline 2" src="https://github.com/user-attachments/assets/98296bf3-1ba4-4148-9179-ac7844f93e81" />
+<img width="1020" height="760" alt="pipeline2 drawio" src="https://github.com/user-attachments/assets/11328767-f247-48de-b080-c534d37e8e57" />
 
 ## Pipeline 3
 
