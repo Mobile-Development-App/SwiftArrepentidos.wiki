@@ -1,3 +1,20 @@
+# InventarIA — Sprint 4 
+
+### Optimización A — NumberFormatter cacheado
+
+| Métrica                                          | Antes      | Después | Mejora |
+|--------------------------------------------------|------------|---------|--------|
+| Tiempo en `currencyFormatted` y formatters       | ~28 ms     | 2 ms    | −93 %  |
+| Tiempo en `Date.dayMonth.getter`                 | 114 ms     | 0 ms    | −100 % |
+| Funciones formatter-related en call tree         | 40+        | 2       | −95 %  |
+| Allocations de `CFNumberFormatter`               | 499        | <10     | −98 %  |
+| Allocations de `NSNumberFormatter`               | 250        | <10     | −96 %  |
+| **Total allocations de NumberFormatter (1 min)** | **749**    | **<20** | **−97 %** |
+
+Medido con Instruments Time Profiler + Allocations en iPhone físico,
+mismas duraciones, mismos flujos (scroll catálogo + search + dashboard).
+
+
 # InventarIA — Sprint 2 / Architecture, Analytics & Features
 
 ## Members
