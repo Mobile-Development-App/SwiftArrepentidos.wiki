@@ -529,18 +529,4 @@ InventarIA/
 - **Multi-tenant isolation.** `X-Store-Id` is attached globally and cleared on logout; combined with `PersistenceService.clearAllData()`, this ensures no data from a previous account persists for the next user of the same device.
 - **Data retention.** The local audit log is capped at 1000 events. On logout, all cached product/alert/order/supplier data is deleted from disk.
 
-# InventarIA — Sprint 4 
 
-### Optimización A — NumberFormatter cacheado
-
-| Métrica                                          | Antes      | Después | Mejora |
-|--------------------------------------------------|------------|---------|--------|
-| Tiempo en `currencyFormatted` y formatters       | ~28 ms     | 2 ms    | −93 %  |
-| Tiempo en `Date.dayMonth.getter`                 | 114 ms     | 0 ms    | −100 % |
-| Funciones formatter-related en call tree         | 40+        | 2       | −95 %  |
-| Allocations de `CFNumberFormatter`               | 499        | <10     | −98 %  |
-| Allocations de `NSNumberFormatter`               | 250        | <10     | −96 %  |
-| **Total allocations de NumberFormatter (1 min)** | **749**    | **<20** | **−97 %** |
-
-Medido con Instruments Time Profiler + Allocations en iPhone físico,
-mismas duraciones, mismos flujos (scroll catálogo + search + dashboard).
